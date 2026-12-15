@@ -63,8 +63,12 @@ then turn off Wi-Fi and reload again.
 
 ## Deploy (free)
 
-**Cloudflare Pages:** connect the GitHub repo, set the build command to `npm run build` and the output folder to `dist`.
-Vercel and Netlify work with the same settings.
+**Cloudflare Workers** (current setup): the repo is connected through Workers Builds. `wrangler.jsonc` tells
+Cloudflare to serve `dist/` as static files. Build command: `npm run build`. Deploy command: `npx wrangler deploy`.
+Every push to `main` redeploys. The site lives at `slide-margins.<your-subdomain>.workers.dev` once the
+workers.dev URL is enabled under the Worker's Domains settings.
+
+Cloudflare Pages, Vercel and Netlify also work: build command `npm run build`, output folder `dist`.
 
 ## Before launch
 
