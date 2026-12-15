@@ -63,16 +63,14 @@ then turn off Wi-Fi and reload again.
 
 ## Deploy (free)
 
-**Cloudflare Workers** (current setup): the repo is connected through Workers Builds. `wrangler.jsonc` tells
-Cloudflare to serve `dist/` as static files. Build command: `npm run build`. Deploy command: `npx wrangler deploy`.
-Every push to `main` redeploys. The site lives at `slide-margins.<your-subdomain>.workers.dev` once the
-workers.dev URL is enabled under the Worker's Domains settings.
+**Cloudflare Pages** (current setup): live at https://slide-margins.pages.dev. The GitHub repo is connected,
+so every push to `main` redeploys automatically. Build command: `npm run build`. Output folder: `dist`.
 
-Cloudflare Pages, Vercel and Netlify also work: build command `npm run build`, output folder `dist`.
+Vercel and Netlify also work: build command `npm run build`, output folder `dist`.
 
 ## Before launch
 
-- [ ] Pick the final name and domain, then replace `https://example.com/` in the `<link rel="canonical">` tag in `index.html`
+- [ ] If you buy a domain, update the canonical and og:image URLs in `index.html` (currently slide-margins.pages.dev)
 - [ ] Update the footer line in `index.html`
 - [ ] Try every layout with real lecture PDFs on your iPad, including a 100+ page deck
 - [ ] Import outputs into GoodNotes and Notability and check search still finds slide text
