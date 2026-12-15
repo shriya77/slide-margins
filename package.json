@@ -1,0 +1,23 @@
+{
+  "name": "slide-margins",
+  "version": "0.1.0",
+  "description": "Add note-taking margins to lecture slide PDFs, entirely in the browser.",
+  "scripts": {
+    "predev": "node scripts/copy-pdfjs-assets.mjs",
+    "dev": "vite",
+    "prebuild": "node scripts/copy-pdfjs-assets.mjs",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "node --test tests/layouts.test.mjs"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "pdf-lib": "^1.17.1",
+    "pdfjs-dist": "^6.5.438"
+  },
+  "devDependencies": {
+    "vite": "^8.4.4"
+  },
+  "private": true,
+  "type": "module"
+}

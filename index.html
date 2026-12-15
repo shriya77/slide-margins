@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Add Margins to Lecture Slides for Notes | Free, No Upload | Slide Margins</title>
+    <meta
+      name="description"
+      content="Add a lined, grid or dot margin, a Cornell layout or a blank note page to your lecture slide PDFs, or print them as handouts. For GoodNotes, Notability or paper. Free, no sign-up, and your files never leave your device."
+    />
+    <meta name="theme-color" content="#f6f4ef" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Slide Margins" />
+    <link rel="canonical" href="https://example.com/" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Slide Margins: room to write beside your lecture slides" />
+    <meta property="og:description" content="Add note-taking margins to lecture slide PDFs, or print them as handouts. Free, and nothing gets uploaded." />
+    <meta property="og:image" content="/og.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Slide Margins",
+        "applicationCategory": "EducationalApplication",
+        "operatingSystem": "Any (runs in the browser)",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "description": "Adds lined, grid or dot note-taking space to lecture slide PDFs (margins, Cornell layout, blank note pages) or lays them out as printable handouts, entirely in the browser."
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How do I add a margin to a PDF for notes in GoodNotes?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Open Slide Margins, drop in your slide PDF, pick a layout and paper style, then tap Send to app and choose GoodNotes. The new PDF has lined, grid or dot space beside every slide." }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I print lecture slides 3 per page with lines for notes?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Choose the Handout layout, pick 3 slides per page with note lines, and download the PDF. It prints like PowerPoint's 3-slide handout, from any PDF." }
+          },
+          {
+            "@type": "Question",
+            "name": "Are my files uploaded?",
+            "acceptedAnswer": { "@type": "Answer", "text": "No. Everything happens inside your browser tab. The site has no server that receives files, so your PDFs never leave your device." }
+          },
+          {
+            "@type": "Question",
+            "name": "Will the slide text still be searchable?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Yes. The slides are never turned into images, so you can still search, select and copy the slide text." }
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="/">
+        <svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true">
+          <rect x="2" y="6" width="17" height="20" rx="2.5" fill="var(--ink)" />
+          <rect x="19" y="6" width="11" height="20" rx="2.5" fill="#fff" stroke="var(--ink)" stroke-width="2" />
+          <path d="M22 12h5M22 16h5M22 20h5" stroke="var(--accent)" stroke-width="1.6" stroke-linecap="round" />
+        </svg>
+        <span>Slide Margins</span>
+      </a>
+      <div class="header-right">
+        <button id="install-btn" class="secondary" type="button" hidden>Install app</button>
+        <span class="badge" title="Your files are processed on your device">
+          <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M8 1 2.5 3.2v4.2c0 3.3 2.3 6.2 5.5 7.1 3.2-.9 5.5-3.8 5.5-7.1V3.2L8 1Z" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="m5.6 8 1.7 1.7 3.2-3.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Nothing is uploaded
+        </span>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <h1>Room to write beside your lecture slides.</h1>
+        <p class="lede">
+          Drop in the slide PDFs your professor posted. Get them back with space for notes, ready for GoodNotes,
+          Notability or the printer. Free, no sign-up, and your files never leave this device.
+        </p>
+      </section>
+
+      <div class="ios-hint" id="ios-hint" hidden>
+        <span>
+          <strong>Keep it on your iPad:</strong> tap
+          <svg viewBox="0 0 16 16" width="14" height="14" aria-label="Share" role="img"><path d="M8 1.5v8.5M8 1.5 5.2 4.3M8 1.5l2.8 2.8M4.5 6.5H3.5v7.5h9V6.5h-1" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Share, then <em>Add to Home Screen</em>. It works offline too.
+        </span>
+        <button type="button" class="icon-btn" id="ios-hint-close" aria-label="Dismiss">
+          <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+
+      <section class="app" aria-label="Slide Margins tool">
+        <div class="panel controls">
+          <label class="dropzone" id="dropzone" tabindex="0">
+            <input id="file-input" type="file" accept="application/pdf,.pdf" multiple hidden />
+            <svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M12 15V4m0 0L7.5 8.5M12 4l4.5 4.5M5 15v3a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <strong>Choose slide PDFs</strong>
+            <span class="muted">or drop them here. You can add a whole semester at once.</span>
+          </label>
+
+          <ul class="file-list" id="file-list" aria-label="Your files"></ul>
+
+          <form id="options" class="options" autocomplete="off">
+            <fieldset>
+              <legend>Layout</legend>
+              <div class="seg seg-4">
+                <label><input type="radio" name="layout" value="margin" checked /><span>Margin</span></label>
+                <label><input type="radio" name="layout" value="cornell" /><span>Cornell</span></label>
+                <label><input type="radio" name="layout" value="blank" /><span>Blank page</span></label>
+                <label><input type="radio" name="layout" value="handout" /><span>Handout</span></label>
+              </div>
+              <p class="hint" id="layout-hint"></p>
+            </fieldset>
+
+            <fieldset data-for="margin">
+              <legend>Margin side</legend>
+              <div class="seg seg-4">
+                <label><input type="radio" name="side" value="right" checked /><span>Right</span></label>
+                <label><input type="radio" name="side" value="left" /><span>Left</span></label>
+                <label><input type="radio" name="side" value="both" /><span>Both</span></label>
+                <label title="Right on odd pages, left on even pages, so the margin is always on the outside edge when printed double-sided"><input type="radio" name="side" value="alternate" /><span>Outside</span></label>
+              </div>
+            </fieldset>
+
+            <fieldset data-for="margin">
+              <legend>Width</legend>
+              <div class="seg">
+                <label><input type="radio" name="widthRatio" value="0.25" /><span>Narrow</span></label>
+                <label><input type="radio" name="widthRatio" value="0.5" checked /><span>Half</span></label>
+                <label><input type="radio" name="widthRatio" value="1" /><span>Full</span></label>
+              </div>
+            </fieldset>
+
+            <fieldset data-for="handout">
+              <legend>Slides per page</legend>
+              <div class="seg seg-5">
+                <label><input type="radio" name="perSheet" value="1" /><span>1</span></label>
+                <label><input type="radio" name="perSheet" value="2" /><span>2</span></label>
+                <label><input type="radio" name="perSheet" value="3" checked /><span>3</span></label>
+                <label><input type="radio" name="perSheet" value="4" /><span>4</span></label>
+                <label><input type="radio" name="perSheet" value="6" /><span>6</span></label>
+              </div>
+            </fieldset>
+
+            <fieldset data-for="handout">
+              <legend>Note space</legend>
+              <div class="seg seg-2">
+                <label><input type="radio" name="noteSpace" value="true" checked /><span>With lines</span></label>
+                <label><input type="radio" name="noteSpace" value="false" /><span>Slides only</span></label>
+              </div>
+            </fieldset>
+
+            <fieldset data-for="handout">
+              <legend>Paper size</legend>
+              <div class="seg seg-2">
+                <label><input type="radio" name="sheet" value="letter" checked /><span>Letter</span></label>
+                <label><input type="radio" name="sheet" value="a4" /><span>A4</span></label>
+              </div>
+            </fieldset>
+
+            <fieldset id="paper-field">
+              <legend>Paper</legend>
+              <div class="seg seg-4">
+                <label><input type="radio" name="style" value="lined" checked /><span>Lined</span></label>
+                <label><input type="radio" name="style" value="grid" /><span>Grid</span></label>
+                <label><input type="radio" name="style" value="dots" /><span>Dots</span></label>
+                <label><input type="radio" name="style" value="blank" /><span>Blank</span></label>
+              </div>
+            </fieldset>
+
+            <fieldset id="spacing-field">
+              <legend>Line spacing</legend>
+              <div class="seg">
+                <label><input type="radio" name="spacingMm" value="5" /><span>Tight</span></label>
+                <label><input type="radio" name="spacingMm" value="7" checked /><span>Medium</span></label>
+                <label><input type="radio" name="spacingMm" value="10" /><span>Wide</span></label>
+              </div>
+            </fieldset>
+
+            <fieldset data-for="margin cornell blank">
+              <legend>Paper color</legend>
+              <div class="seg seg-4 swatches">
+                <label><input type="radio" name="color" value="white" checked /><span><i style="background:#ffffff"></i>White</span></label>
+                <label><input type="radio" name="color" value="cream" /><span><i style="background:#fbf7ec"></i>Cream</span></label>
+                <label><input type="radio" name="color" value="yellow" /><span><i style="background:#fdf5c4"></i>Yellow</span></label>
+                <label><input type="radio" name="color" value="dark" /><span><i style="background:#22262d"></i>Dark</span></label>
+              </div>
+            </fieldset>
+
+            <label class="check" id="combine-row" hidden>
+              <input type="checkbox" name="combine" id="combine" />
+              <span>
+                <strong>Combine into one PDF</strong>
+                <small class="muted">One notebook for the whole course, in the order above.</small>
+              </span>
+            </label>
+          </form>
+
+          <button id="process" class="primary" type="button" disabled>Add margins</button>
+          <p id="status" class="status" role="status" aria-live="polite"></p>
+
+          <div id="results" class="results" hidden>
+            <div class="results-head">
+              <h2>Ready</h2>
+              <div class="results-actions">
+                <button id="share-all" type="button" class="secondary" hidden>Send all to app</button>
+                <button id="download-all" type="button" class="secondary">Download all</button>
+              </div>
+            </div>
+            <ul id="result-list" class="result-list"></ul>
+          </div>
+        </div>
+
+        <div class="panel preview">
+          <div class="preview-head">
+            <span id="preview-title" class="muted">Preview</span>
+            <div class="pager" id="pager" hidden>
+              <button type="button" id="prev" aria-label="Previous page">‹</button>
+              <span id="page-label">1 / 1</span>
+              <button type="button" id="next" aria-label="Next page">›</button>
+            </div>
+          </div>
+          <div class="preview-stage" id="preview-stage">
+            <canvas id="preview-canvas" hidden></canvas>
+            <div class="preview-empty" id="preview-empty">
+              <div class="mock">
+                <div class="mock-slide"><span></span><span></span><span></span></div>
+                <div class="mock-notes"></div>
+              </div>
+              <p class="muted">Your slides will show up here.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="how">
+        <h2>How it works</h2>
+        <ol class="steps">
+          <li><strong>Add your slides.</strong> Pick one PDF or a whole course folder's worth.</li>
+          <li><strong>Pick a layout.</strong> A margin beside each slide, a Cornell layout, a blank page after each slide, or a printable handout. The preview updates as you go.</li>
+          <li><strong>Send it to your notes app.</strong> On iPad, tap Send to app and choose GoodNotes or Notability. On a computer, download and print.</li>
+        </ol>
+      </section>
+
+      <section class="faq">
+        <h2>Questions</h2>
+        <details>
+          <summary>Are my files uploaded anywhere?</summary>
+          <p>No. Everything happens inside this browser tab, and there is no server that receives files. You can check it yourself: open your browser's developer tools, go to the Network tab, and add a PDF. Your file never shows up there, because it never leaves your device.</p>
+        </details>
+        <details>
+          <summary>Which layout should I pick?</summary>
+          <p><strong>Margin</strong> is the simplest: room beside every slide. <strong>Cornell</strong> adds a cue column on the left for keywords and questions, plus a summary strip at the bottom, which is great for exam review. <strong>Blank page</strong> gives you a full page of paper after every slide when a margin isn't enough. <strong>Handout</strong> puts 1, 2, 3, 4 or 6 slides on each portrait page (Letter or A4), with lines for notes if you want them. 1 per page gives you the slide on top and a full page of notes below, which works great in GoodNotes too.</p>
+        </details>
+        <details>
+          <summary>How do I add a margin to a PDF for GoodNotes or Notability?</summary>
+          <p>Add your PDF here, pick your layout, and tap <em>Send to app</em>. Choose GoodNotes or Notability from the share sheet and it imports straight in. On a computer, download the file and import it the usual way.</p>
+        </details>
+        <details>
+          <summary>Can I put a whole course in one file?</summary>
+          <p>Yes. Add all the lecture PDFs, use the arrows to put them in order, and turn on <em>Combine into one PDF</em>. You get one notebook for the whole course.</p>
+        </details>
+        <details>
+          <summary>Can I still search and highlight the slide text?</summary>
+          <p>Yes. Unlike the copy-onto-a-blank-page trick, your slides are never turned into pictures, so the text stays searchable and selectable in every layout.</p>
+        </details>
+        <details>
+          <summary>What about printing double-sided?</summary>
+          <p>Use the Margin layout with <em>Outside</em>. The margin goes on the right of odd pages and the left of even pages, so it's always on the outer edge of the paper. For handouts, pick Handout and print normally.</p>
+        </details>
+        <details>
+          <summary>Does it work offline?</summary>
+          <p>Yes, after your first visit. On iPad, tap Share and then Add to Home Screen to keep it like an app. On a computer, look for the Install button.</p>
+        </details>
+        <details>
+          <summary>It says my PDF is locked.</summary>
+          <p>Some PDFs are protected by whoever made them so they can't be changed, and Slide Margins respects that. Ask your professor or TA for an unlocked copy. They're usually happy to share one for note-taking.</p>
+        </details>
+        <details>
+          <summary>Is it really free?</summary>
+          <p>Yes. There's no account, watermark or page limit. Because everything runs on your device, it costs almost nothing to keep running.</p>
+        </details>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>Made by a student who was tired of cramming notes onto slides.</p>
+    </footer>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
