@@ -254,6 +254,28 @@
         </ol>
       </section>
 
+      <section class="feedback" id="feedback">
+        <h2>Want something added?</h2>
+        <p class="muted">Ideas, bugs, a layout you wish existed. It comes straight to me, and I read everything.</p>
+        <form id="feedback-form" class="feedback-form" autocomplete="on" novalidate>
+          <label class="field">
+            <span>What should I add or fix?</span>
+            <textarea name="message" rows="4" maxlength="2000" required placeholder="e.g. a layout with lines under each slide instead of beside it"></textarea>
+          </label>
+          <label class="field">
+            <span>Your email <small class="muted">(optional, only if you want a reply)</small></span>
+            <input type="email" name="email" maxlength="200" placeholder="you@school.edu" />
+          </label>
+          <!-- Honeypot: real people never see or fill this, bots do. -->
+          <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+          <div class="feedback-actions">
+            <button type="submit" class="primary" id="feedback-send">Send</button>
+            <p class="status" id="feedback-status" role="status" aria-live="polite"></p>
+          </div>
+          <p class="muted small">Only what you type here is sent. Your PDFs never are.</p>
+        </form>
+      </section>
+
       <section class="faq">
         <h2>Questions</h2>
         <details>
@@ -296,7 +318,7 @@
     </main>
 
     <footer class="site-footer">
-      <p>Made by a student who was tired of cramming notes onto slides.</p>
+      <p>Made by a student who was tired of cramming notes onto slides. <a href="#feedback">Send feedback</a></p>
     </footer>
 
     <script type="module" src="/src/main.js"></script>

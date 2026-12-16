@@ -179,3 +179,20 @@ fieldset[hidden] { display: none; }
 }
 .ios-hint[hidden] { display: none; }
 .ios-hint svg { vertical-align: -2px; }
+
+/* ---- feedback form ---- */
+.feedback { margin-top: 44px; max-width: 760px; }
+.feedback h2 { font-size: 22px; margin: 0 0 6px; }
+.feedback > p { margin: 0 0 14px; line-height: 1.5; }
+.feedback-form { display: flex; flex-direction: column; gap: 12px; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; box-shadow: var(--shadow); }
+.field { display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600; }
+.field small { font-weight: 400; }
+.field textarea, .field input {
+  font: inherit; font-weight: 400; font-size: 15px; padding: 10px 12px; border: 1px solid #d4d8e1; border-radius: 10px; background: #fff; resize: vertical;
+}
+.field textarea:focus, .field input:focus { outline: 2px solid var(--accent); outline-offset: 0; border-color: transparent; }
+.feedback-actions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.feedback-actions .status { margin: 0; }
+.feedback .small { font-size: 12.5px; margin: 0; }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.site-footer a { color: var(--accent); }

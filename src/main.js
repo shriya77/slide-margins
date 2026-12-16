@@ -2,6 +2,7 @@ import './style.css';
 import { PDFDocument } from 'pdf-lib';
 import { build, buildPreviewPage, outputPageCount, DEFAULT_OPTIONS } from './pdf/layouts.js';
 import { setupInstall } from './install.js';
+import { setupFeedback } from './feedback.js';
 
 // pdf.js is big, so it loads only once there's something to preview.
 const loadRenderer = () => import('./render.js');
@@ -483,3 +484,7 @@ restoreOptions();
 lastLayout = readOptions().layout;
 updateButtons();
 setupInstall();
+setupFeedback({
+  // Which layout they were on and their browser, to help reproduce requests.
+  getContext: () => `layout: ${readOptions().layout} | ${navigator.userAgent}`,
+});

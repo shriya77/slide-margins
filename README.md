@@ -38,6 +38,7 @@ npm run preview    # serve the production build locally, with offline mode on
 | `src/pdf/layouts.js` | The four layouts, combining files, and single-page previews. Built on **pdf-lib**. Slides are never rasterized: margins grow the page, handouts embed each slide as vector content, so text stays searchable everywhere. |
 | `src/render.js` | Draws the preview with **pdf.js** (legacy build, so older iPads work). Lazy-loaded because it's big. |
 | `src/main.js` | The UI: file list with reordering, options (remembered in localStorage), live preview with a pager over output pages, processing, Download and Send to app. |
+| `src/feedback.js` | The "Want something added?" form. Sends what people type to your email through **Web3Forms** (free, 250/month). Paste your access key into `ACCESS_KEY` at the top of the file. Until then the form says feedback isn't set up yet. |
 | `src/install.js` | Registers the service worker, shows the **Install app** button on Chrome/Edge and the one-time "Add to Home Screen" tip on iPhone/iPad Safari. |
 | `scripts/sw-template.js` | The offline service worker. `vite.config.js` fills in the file list and version at build time and writes `dist/sw.js`. |
 | `scripts/copy-pdfjs-assets.mjs` | Copies pdf.js fonts/cmaps/wasm into `public/pdfjs/` before dev/build, so nothing loads from a CDN. |
