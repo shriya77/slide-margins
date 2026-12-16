@@ -5,7 +5,7 @@
 // Paste your Web3Forms access key here. It's public by design, so it's fine
 // to have it in the site's code. Get one at https://web3forms.com (it's
 // emailed to the address you enter there, which is where feedback will go).
-const ACCESS_KEY = 'PASTE_YOUR_WEB3FORMS_ACCESS_KEY_HERE';
+const ACCESS_KEY = 'cb825d7e-bc80-4af3-933e-6d7547263a5f';
 
 const ENDPOINT = 'https://api.web3forms.com/submit';
 const configured = () => !ACCESS_KEY.startsWith('PASTE_');
