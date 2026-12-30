@@ -1,3 +1,5 @@
+import { inAppBrowser } from './inapp.js';
+
 // Offline support and "install as an app".
 //
 // - Registers the service worker (generated at build time, see vite.config.js)
@@ -17,7 +19,7 @@ function isIOSSafari() {
   // iPadOS reports itself as a Mac, so also check for a touch screen.
   const iOS = /iPad|iPhone|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
   const otherBrowser = /CriOS|FxiOS|EdgiOS|OPiOS/.test(ua);
-  return iOS && !otherBrowser;
+  return iOS && !otherBrowser && !inAppBrowser(ua);
 }
 
 export function setupInstall() {

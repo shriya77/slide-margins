@@ -27,6 +27,7 @@ self.addEventListener('fetch', (event) => {
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
+  if (url.pathname.startsWith('/api/')) return; // always live, never cached
 
   // Pages: try the network first so updates show up, fall back to the cached copy offline.
   if (req.mode === 'navigate') {

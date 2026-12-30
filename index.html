@@ -82,6 +82,14 @@
     </header>
 
     <main>
+      <div class="inapp-notice" id="inapp-notice" hidden>
+        <span>
+          <strong>Open this in your real browser.</strong> PDFs often won't save from inside
+          <span id="inapp-name">this app</span>. Tap the <strong>•••</strong> menu and choose to open it in your browser, or copy the link.
+        </span>
+        <button type="button" class="secondary" id="inapp-copy">Copy link</button>
+      </div>
+
       <section class="hero">
         <h1>Room to write beside your lecture slides.</h1>
         <p class="lede">
@@ -109,6 +117,8 @@
             <strong>Choose slide PDFs</strong>
             <span class="muted">or drop them here. You can add a whole semester at once.</span>
           </label>
+
+          <button id="try-sample" class="link-btn" type="button">No PDF on you? Try a sample lecture</button>
 
           <ul class="file-list" id="file-list" aria-label="Your files"></ul>
 
@@ -281,6 +291,10 @@
         <details>
           <summary>Are my files uploaded anywhere?</summary>
           <p>No. Everything happens inside this browser tab, and there is no server that receives files. You can check it yourself: open your browser's developer tools, go to the Network tab, and add a PDF. Your file never shows up there, because it never leaves your device.</p>
+        </details>
+        <details>
+          <summary>What do you count?</summary>
+          <p>Page views, and how many people have made a PDF. The first time you make one with your own slides, your browser sends a single "+1". Nothing about you or your file goes with it.</p>
         </details>
         <details>
           <summary>Which layout should I pick?</summary>

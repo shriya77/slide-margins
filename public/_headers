@@ -3,6 +3,7 @@
 # which backs up the "nothing is uploaded" promise. The only exceptions are
 # Cloudflare Web Analytics' script and beacon (page views only, never files)
 # and Web3Forms, which emails the feedback form (only the text people type).
+# 'self' also covers /api/made, the "+1" when someone makes their first PDF.
 /*
   Content-Security-Policy: default-src 'self'; script-src 'self' 'wasm-unsafe-eval' https://static.cloudflareinsights.com; worker-src 'self' blob:; connect-src 'self' https://cloudflareinsights.com https://api.web3forms.com; img-src 'self' data: blob:; font-src 'self' data:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'none'
   Referrer-Policy: no-referrer

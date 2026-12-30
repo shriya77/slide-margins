@@ -3,12 +3,14 @@ import { PDFDocument } from 'pdf-lib';
 import { build, buildPreviewPage, outputPageCount, DEFAULT_OPTIONS } from './pdf/layouts.js';
 import { setupInstall } from './install.js';
 import { setupFeedback } from './feedback.js';
+import { setupInAppNotice } from './inapp.js';
+import { setupCount, countPerson } from './count.js';
 
 // pdf.js is big, so it loads only once there's something to preview.
 const loadRenderer = () => import('./render.js');
 
 // ---------- state ----------
-/** @type {{id:number, file:File, name:string, bytes?:ArrayBuffer, doc?:PDFDocument, pages?:number, error?:string}[]} */
+/** @type {{id:number, file:File, name:string, bytes?:ArrayBuffer, doc?:PDFDocument, pages?:number, error?:string, sample?:boolean}[]} */
 let files = [];
 let nextId = 1;
 let selectedId = null;
@@ -22,6 +24,7 @@ const el = {
   app: document.querySelector('.app'),
   drop: $('dropzone'),
   input: $('file-input'),
+  sample: $('try-sample'),
   fileList: $('file-list'),
   form: $('options'),
   layoutHint: $('layout-hint'),
@@ -107,7 +110,7 @@ function isPdf(file) {
 // "Lecture 2" before "Lecture 10".
 const byName = new Intl.Collator(undefined, { numeric: true, sensitivity: 'base' });
 
-async function addFiles(fileList) {
+async function addFiles(fileList, { sample = false } = {}) {
   const all = [...fileList];
   const incoming = all.filter(isPdf).sort((a, b) => byName.compare(a.name, b.name));
   const skipped = all.length - incoming.length;
@@ -115,7 +118,7 @@ async function addFiles(fileList) {
     setStatus(skipped ? 'Those don’t look like PDFs. Export your slides as a PDF first.' : '', true);
     return;
   }
-  const added = incoming.map((file) => ({ id: nextId++, file, name: file.name }));
+  const added = incoming.map((file) => ({ id: nextId++, file, name: file.name, sample }));
   files.push(...added);
   if (selectedId == null) { selectedId = added[0].id; previewIndex = 0; }
   clearResults();
@@ -341,6 +344,7 @@ async function processAll() {
     results = out;
     renderResults();
     setStatus(`Done: ${pages} page${pages === 1 ? '' : 's'} ready.`);
+    if (ready.some((f) => !f.sample)) countPerson();
   } catch (err) {
     console.error(err);
     setStatus('Something went wrong. Try that file on its own, or a different layout.', true);
@@ -436,6 +440,19 @@ el.input.addEventListener('change', () => {
   addFiles(el.input.files);
   el.input.value = '';
 });
+el.sample.addEventListener('click', async () => {
+  el.sample.disabled = true;
+  try {
+    const { makeSample } = await import('./sample.js');
+    await addFiles([await makeSample()], { sample: true });
+    el.app.scrollIntoView({ behavior: 'smooth', block: 'start' }); // on phones the preview sits at the top
+  } catch (err) {
+    console.error(err);
+    setStatus('Couldn’t load the sample. Try one of your own PDFs.', true);
+  } finally {
+    el.sample.disabled = false;
+  }
+});
 el.drop.addEventListener('keydown', (e) => {
   if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); el.input.click(); }
 });
@@ -484,6 +501,8 @@ restoreOptions();
 lastLayout = readOptions().layout;
 updateButtons();
 setupInstall();
+setupInAppNotice();
+setupCount();
 setupFeedback({
   // Which layout they were on and their browser, to help reproduce requests.
   getContext: () => `layout: ${readOptions().layout} | ${navigator.userAgent}`,

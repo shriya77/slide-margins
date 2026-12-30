@@ -1,7 +1,7 @@
 # Slide Margins
 
 Turn lecture slide PDFs into something you can actually take notes on, entirely in the browser.
-No server, no uploads, no sign-up, and it works offline after the first visit.
+No uploads, no sign-up, and it works offline after the first visit.
 
 **Layouts**
 
@@ -40,10 +40,14 @@ npm run preview    # serve the production build locally, with offline mode on
 | `src/main.js` | The UI: file list with reordering, options (remembered in localStorage), live preview with a pager over output pages, processing, Download and Send to app. |
 | `src/feedback.js` | The "Want something added?" form. Sends what people type to your email through **Web3Forms** (free, 250/month). Paste your access key into `ACCESS_KEY` at the top of the file. Until then the form says feedback isn't set up yet. |
 | `src/install.js` | Registers the service worker, shows the **Install app** button on Chrome/Edge and the one-time "Add to Home Screen" tip on iPhone/iPad Safari. |
+| `src/inapp.js` | Spots Instagram, TikTok and other in-app browsers, where saving PDFs often fails, and tells people to open the site in their real browser. |
+| `src/sample.js` | Draws the made-up lecture behind "Try a sample lecture". |
+| `src/count.js`, `functions/api/made.js` | Counts people who made a PDF: one empty request per browser, ever. |
 | `scripts/sw-template.js` | The offline service worker. `vite.config.js` fills in the file list and version at build time and writes `dist/sw.js`. |
 | `scripts/copy-pdfjs-assets.mjs` | Copies pdf.js fonts/cmaps/wasm into `public/pdfjs/` before dev/build, so nothing loads from a CDN. |
 | `public/manifest.webmanifest`, `public/icons/` | App name and icons for installing. |
 | `public/_headers` | Security headers for Cloudflare Pages. `connect-src 'self'` stops the page from sending data to any other site. |
+| `tests/launch.test.mjs` | Tests for the in-app notice, the sample lecture and the counter. |
 | `tests/layouts.test.mjs` | Tests for every layout, page sizes on rotated pages, the Outside margin, handout sheet counts, combining, previews, and every paper style/color. |
 
 Locked PDFs (ones with an owner or open password) are refused with a message asking the student
@@ -67,7 +71,18 @@ then turn off Wi-Fi and reload again.
 **Cloudflare Pages** (current setup): live at https://slide-margins.pages.dev. The GitHub repo is connected,
 so every push to `main` redeploys automatically. Build command: `npm run build`. Output folder: `dist`.
 
-Vercel and Netlify also work: build command `npm run build`, output folder `dist`.
+Vercel and Netlify also work: build command `npm run build`, output folder `dist` (without the people counter, which is a Cloudflare function).
+
+### People counter
+
+`/api/made` needs a small free database. In the Cloudflare dashboard:
+
+1. **Storage & databases → D1**: create a database called `slide-margins`.
+2. Open the slide-margins Pages project, then **Settings → Bindings → Add → D1 database**. Variable name `DB`, database `slide-margins`.
+3. Redeploy.
+
+The count is at https://slide-margins.pages.dev/api/made. Until this is set up the site works normally and just doesn't count.
+Open the site once with `#dontcount` on the end in each of your own browsers so you're left out.
 
 ## Before launch
 
